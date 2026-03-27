@@ -1,0 +1,182 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap');
+
+.app-container {
+    --bg-main: #121212;
+    --bg-section: #1a1a1c;
+    --text-main: #f5f5f7;
+    --text-sub: #a1a1a6;
+    --accent: #d4af37;
+    --accent-hover: #b5952f;
+    --card-bg: rgba(30, 30, 32, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-hover-bg: rgba(45, 45, 48, 0.8);
+    --header-bg: rgba(18, 18, 18, 0.9);
+    --shadow-color: rgba(0, 0, 0, 0.6);
+
+    font-family: 'Montserrat', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; 
+    color: var(--text-main); 
+    background-color: var(--bg-main); 
+    overflow-x: hidden; 
+    transition: background-color 0.5s ease, color 0.5s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh; min-height: 100dvh;
+}
+
+.app-container.light-mode {
+    --bg-main: #fcfbf9;
+    --bg-section: #f3f0ea;
+    --text-main: #1a1a1c;
+    --text-sub: #6e6e73;
+    --accent: #c59b27;
+    --accent-hover: #a37c19;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --card-hover-bg: rgba(255, 255, 255, 0.95);
+    --header-bg: rgba(252, 251, 249, 0.9);
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+/* 3. 헤더 영역 */
+.app-header { 
+    position: fixed; top: 0; left: 0; width: 100%; height: 80px; 
+    display: flex; align-items: center; justify-content: space-between; 
+    padding: 0 50px; background-color: var(--header-bg); 
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); 
+    z-index: 1000; border-bottom: 1px solid var(--card-border); 
+    transition: all 0.5s ease; box-sizing: border-box; 
+}
+.app-logo { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; text-decoration: none; color: inherit; transition: color 0.3s; }
+.app-logo:hover { color: var(--accent); }
+.app-nav ul { display: flex; gap: 40px; list-style: none; margin: 0; padding: 0; }
+.app-nav a { font-size: 16px; font-weight: 500; transition: color 0.3s; text-decoration: none; color: inherit; }
+.app-nav a:hover { color: var(--accent); }
+
+.header-btns { display: flex; align-items: center; gap: 15px; }
+.theme-toggle-btn { 
+    background: transparent; border: 1px solid var(--card-border); 
+    border-radius: 30px; color: var(--text-main); padding: 8px 15px; 
+    cursor: pointer; font-size: 14px; font-family: 'Montserrat', sans-serif; 
+    font-weight: 700; transition: all 0.3s ease; 
+}
+.theme-toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+.consult-btn { 
+    display: inline-block; padding: 10px 20px; background-color: var(--accent); 
+    border-radius: 30px; font-size: 14px; font-weight: 800; color: #000; 
+    transition: all 0.3s ease; text-decoration: none;
+}
+.consult-btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+
+/* 컴퓨터 모드(데스크탑)에서 무료 견적 받기 버튼 채도/밝기 증가 */
+@media (min-width: 1025px) {
+    .app-container.light-mode .consult-btn {
+        background-color: #facc15; /* 좀 더 밝고 채도 높은 골드/옐로우 */
+        color: #000;
+        box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+    }
+    .app-container.light-mode .consult-btn:hover {
+        background-color: #eab308;
+        box-shadow: 0 0 20px rgba(234, 179, 8, 0.6);
+    }
+}
+
+/* 4. 히어로 섹션 (비디오 백그라운드) */
+.hero { position: relative; width: 100%; height: 100vh; overflow: hidden; background-color: #121212; }
+
+.video-background {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden; z-index: 1; pointer-events: none; /* 클릭 방지 */
+}
+
+/* HTML5 비디오는 object-fit 속성으로 어떤 해상도든 완벽하게 꽉 채웁니다 */
+.video-background video {
+    width: 100%; height: 100%;
+    object-fit: cover; /* 화면 비율에 맞게 자동으로 잘라서 꽉 채움 */
+    object-position: center; /* 중앙을 기준으로 크롭 */
+}
+
+.video-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(18, 18, 18, 0.65); /* 가독성 확보용 차콜 오버레이 */
+    z-index: 2;
+}
+
+.hero-text { position: absolute; top: 50%; right: 100px; transform: translateY(-50%); text-align: right; z-index: 3; width: 500px; text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+.hero-text h1 { font-size: 48px; font-weight: 800; margin-bottom: 20px; line-height: 1.3; color: #ffffff; margin-top: 0; }
+.hero-text p { font-size: 18px; color: #e2e8f0; margin-bottom: 30px; line-height: 1.6; margin-top: 0; }
+
+/* 5. About 섹션 (노하우 강조) */
+.about-section { padding: 120px 50px; text-align: center; background-color: var(--bg-section); transition: background-color 0.5s; }
+.section-title { font-size: 36px; font-weight: 800; margin-bottom: 60px; letter-spacing: -1px; margin-top: 0; }
+.knowhow { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+.knowhow-item { 
+    flex: 1; min-width: 300px; max-width: 400px; padding: 50px 40px; 
+    background-color: var(--card-bg); border-radius: 20px; 
+    border: 1px solid var(--card-border); transition: all 0.4s ease; 
+    text-align: left; box-shadow: 0 10px 30px var(--shadow-color); 
+    backdrop-filter: blur(10px); 
+}
+.knowhow-item:hover { transform: translateY(-10px); border-color: var(--accent); background-color: var(--card-hover-bg); }
+.knowhow-item h3 { font-size: 22px; font-weight: 700; margin-bottom: 20px; color: var(--accent); margin-top: 0; }
+.knowhow-item p { font-size: 16px; line-height: 1.7; color: var(--text-sub); margin: 0; }
+
+/* 6. 포트폴리오 섹션 (Bento UI) */
+.portfolio-section { padding: 120px 50px; max-width: 1400px; margin: 0 auto; background-color: var(--bg-main); transition: background-color 0.5s; }
+.bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 300px; gap: 24px; }
+
+.bento-item { 
+    position: relative; border-radius: 20px; overflow: hidden; 
+    background-color: var(--card-bg); cursor: pointer; 
+    box-shadow: 0 10px 30px var(--shadow-color); 
+    transition: transform 0.4s ease, box-shadow 0.4s ease; 
+    border: 1px solid var(--card-border); 
+}
+.bento-item:hover { transform: translateY(-8px); box-shadow: 0 20px 40px var(--shadow-color); border-color: var(--accent); }
+.bento-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.bento-item:hover img { transform: scale(1.08); }
+
+.bento-overlay { 
+    position: absolute; bottom: 0; left: 0; right: 0; 
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%); 
+    padding: 40px 30px 25px; opacity: 0; transition: opacity 0.4s ease; 
+    display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; 
+}
+.bento-item:hover .bento-overlay { opacity: 1; }
+.overlay-tags { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; }
+.overlay-title { font-size: 20px; font-weight: 700; margin: 0 0 6px 0; line-height: 1.3; color: #ffffff; }
+.overlay-desc { font-size: 14px; color: #d1d5db; margin: 0; }
+
+.item-large { grid-column: span 2; grid-row: span 2; }
+.item-wide { grid-column: span 2; grid-row: span 1; }
+.item-tall { grid-column: span 1; grid-row: span 2; }
+.item-standard { grid-column: span 1; grid-row: span 1; }
+
+/* 7. 푸터 */
+.app-footer { 
+    padding: 60px 50px; background-color: var(--bg-section); 
+    border-top: 1px solid var(--card-border); text-align: center; 
+    transition: all 0.5s ease; 
+}
+.footer-logo { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 20px; letter-spacing: 2px; }
+.footer-info { font-size: 14px; color: var(--text-sub); line-height: 1.8; margin-bottom: 20px; }
+.footer-links a { color: var(--accent); font-weight: 700; margin: 0 10px; text-decoration: none; }
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    .item-large, .item-wide { grid-column: span 2; }
+    .item-tall, .item-standard { grid-column: span 1; }
+    .hero-text { right: 50px; width: 400px; }
+}
+@media (max-width: 768px) {
+    .app-header { padding: 0 20px; }
+    .app-nav ul { display: none; }
+    .bento-grid { display: flex; flex-direction: column; gap: 16px; }
+    .bento-item { height: 320px; }
+    .bento-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%); }
+    
+    /* 모바일 히어로 텍스트 조정: 배경을 가리지 않도록 하단 배치 및 크기 축소 */
+    .hero-text { right: 20px; left: 20px; width: auto; text-align: center; }
+    .hero-text h1 { font-size: 32px; }
+}
